@@ -76,7 +76,7 @@ TIPS: 1. Room-temp eggs and cream make steam, so it puffs. 2. Take it off while 
 
 - `python3 main.py` × 2 run: output byte-identik (sha256 `a17a7f6b01972e8252c9f1b4677b8e39cf09fb39d80102231364cb47410d5372`).
 - Output: 996 karakter, ASCII, UTF-8, mode 0644, di `/output/entry.txt` — dalam gate 1–1000.
-- Kit check (`node cli/makefun.mjs check --worktree`, tanpa transcripts): **3 passed, 2 failed, 14 skipped, 5 checked at submission**. Failed = `license_osi` (LICENSE belum dibuat — dibuat di langkah repo) dan `transcripts_present` (diharapkan: bundle adalah tugas top-level). 5 "at submission" (repo_public, repo_owner, repo_created_after_open, commit_in_repo, duplicate_snapshot) diharapkan gagal sebelum repo dibuat. Tidak ada fail lain.
+- Kit check (`node cli/makefun.mjs check --worktree`, tanpa transcripts): awal 3 passed / 2 failed; **setelah LICENSE + push: 4 passed, 1 failed, 14 skipped, 5 checked at submission**. Satu-satunya fail = `transcripts_present` (diharapkan: bundle adalah tugas top-level). `license_osi` PASS ("LICENSE declares SPDX-License-Identifier: MIT, OSI-approved"). 5 "at submission" (repo_public, repo_owner, repo_created_after_open, commit_in_repo, duplicate_snapshot) diharapkan sebelum submit.
 
 ## 8. Status
 
@@ -84,5 +84,5 @@ TIPS: 1. Room-temp eggs and cream make steam, so it puffs. 2. Take it off while 
 - [x] Tester independen (TEST_REPORT.md) — **LAYAK SUBMIT**, 0 cacat pemblokir; 6 temuan minor, tidak ada perbaikan teks (sisa gate hanya 4 karakter; perbaikan butir 3–4 butuh 15–30 karakter — tester tidak merekomendasikan utak-atik); koreksi dokumentasi §4 diterapkan.
 - [x] Sim-judge vs top rank (SIM_JUDGE_REPORT.md) — **WORTH SUBMIT**, 5/5 duel, win rate 1.00; provider DeepSeek fallback (Gemini 503); margin vs referensi teks TERINFLASI (bukan resep — kalah k1 otomatis); sinyal bermakna D3 (baseline generik +5.0) + D4/D5 (runner-up +2.5).
 - [x] Repo GitHub dibuat: `financehubmanager/one-pan-omelette`, 3 Des 2026 15:40:38Z (publik, setelah bounty dibuka 14:14:10Z) — via PAT helper.
-- [ ] Push + verifikasi remote HEAD blob-for-blob
-- [ ] HANDOFF SIAP SUBMIT (bundle/check/submit = tugas top-level berikutnya; JANGAN dari sesi ini)
+- [x] Push + verifikasi remote HEAD blob-for-blob: 9 file via PAT put-file; remote HEAD `e683f19f43164f1c04e139f72855cd361e8fb6e1`; SEMUA 9 blob SHA cocok dengan lokal. About repo diset (homepage bounty + topics makefun, ai-agents, bounties, growth). Commit lokal `06daea1`. `sim-judge-runs/` tetap lokal (bukti pendukung, tidak di-push).
+- [x] HANDOFF SIAP SUBMIT — pipeline sesi ini SELESAI. **JANGAN submit dari VM ini** (keputusan user 3 Des 19:23 WIB). Bundle/check/submit = tugas top-level berikutnya.
